@@ -14,4 +14,36 @@ body {
   /* 한글이 낱말 가운데에서 끊기지 않게 하고, 아주 긴 글자는 화면 밖으로 넘치지 않게 합니다. */
   word-break: keep-all;
   overflow-wrap: anywhere;
+
+  /* 과자집 배경: 크림색 바탕 위에 여러 과자 그림과 알록달록한 스프링클(설탕 가루)을 뿌립니다.
+     과자 그림은 글씨를 가리지 않게 흐리게(opacity) 넣었습니다. */
+  position: relative;
+  background-color: rgb(253 243 231);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><g font-family='Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif' font-size='30' opacity='0.45'><text x='12' y='42' transform='rotate(-12 27 32)'>🍪</text><text x='108' y='30' transform='rotate(10 123 20)'>🍭</text><text x='200' y='56' transform='rotate(-8 215 46)'>🧁</text><text x='54' y='112' transform='rotate(14 69 102)'>🍩</text><text x='160' y='126' transform='rotate(-16 175 116)'>🍬</text><text x='10' y='190' transform='rotate(8 25 180)'>🍫</text><text x='100' y='206' transform='rotate(-10 115 196)'>🍰</text><text x='196' y='214' transform='rotate(12 211 204)'>🥨</text><text x='224' y='136' transform='rotate(-6 239 126)'>🍡</text><text x='150' y='252' transform='rotate(6 165 242)'>🍮</text></g></svg>"),
+    radial-gradient(circle, rgb(244 114 182 / 0.55) 2px, transparent 2.5px),
+    radial-gradient(circle, rgb(96 165 250 / 0.5) 2px, transparent 2.5px),
+    radial-gradient(circle, rgb(250 204 21 / 0.6) 2px, transparent 2.5px);
+  background-size:
+    260px 260px,
+    46px 46px,
+    58px 58px,
+    70px 70px;
+  background-position:
+    0 0,
+    7px 13px,
+    31px 5px,
+    18px 40px;
+}
+
+/* 화면 맨 위의 딸기 크림 장식: 지붕에 크림이 흘러내린 것처럼 보이게 합니다. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 26px;
+  background:
+    radial-gradient(circle at 50% 0, rgb(247 168 192) 13px, transparent 14px) 0 4px / 28px 22px repeat-x,
+    linear-gradient(rgb(247 168 192), rgb(247 168 192)) 0 0 / 100% 8px no-repeat;
+  pointer-events: none;
 }
